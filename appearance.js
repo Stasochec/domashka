@@ -84,9 +84,8 @@ function changeDesign(){
   if(resumeClassic){
     old('#add-hw-subject').value=$('#subject').value;
     old('#selected-subject-label').textContent=$('#subject').value||'Выберите предмет из списка...';
-    old('#add-hw-date').value=$('#due').value;
+    setClassicDate($('#due').value);
     old('#add-hw-task').value=$('#taskText').value;
-    old('#smart-date-helper').textContent=$('#hint').textContent;
     modal.close();
   }
   const draft=tab==='plan'&&!resumeModern?Array.from((classicMode?classicRoot:document).querySelectorAll('input[name="lesson"]'),e=>e.value):null;

@@ -199,20 +199,17 @@ function editTask(name='',task=null){
   const options=[...new Set([...week.flat(),...[...changes.values()].flat(),name].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
   show(task?'Изменить задание':'Добавить ДЗ',`<form id="entry"><label>Предмет<select required id="subject"><option value="">Выбери предмет</option>
     ${options.map(item=>`<option ${item===name?'selected':''}>${escapeText(item)}</option>`).join('')}</select></label>
-    <label>Дата урока<input required type="date" id="due" min="${first}" max="${last}" value="${task?.date||selected}"></label>
+    <label>Дата урока<button type="button" id="due" aria-haspopup="dialog"></button></label>
     <p id="hint">${name?'':'При выборе предмета подставится дата ближайшего урока.'}</p>
     <label>Что задали?<textarea id="taskText" rows="4" required placeholder="Страница, номер упражнения…">${escapeText(task?.text||'')}</textarea></label>
     <button class="primary">${task?'Сохранить':'Добавить задание'}</button></form>
     ${task?'':'<button class="link draft-switch" data-action="design">Продолжить в старом дизайне</button>'}`);
-  $('#subject').onchange=e=>{
-    const key=nextLesson(e.target.value,today);
-    $('#due').value=key||selected;
-    $('#hint').textContent=key?'Ближайший урок — '+format(key):'Выбери дату вручную.';
-  };
-  $('#due').oninput=()=>$('#hint').textContent='';
+  bindLessonField($('#subject'),$('#due'),$('#hint'),task?.date||selected);
+  $('#subject').onchange=()=>setLessonDate($('#subject'),$('#due'),$('#hint'));
   $('#entry').onsubmit=async e=>{
     e.preventDefault();
     const data={name:$('#subject').value,text:$('#taskText').value.trim(),date:$('#due').value};
+    if(!hasLesson(data.name,data.date))return $('#due').focus();
     if(!data.text)return $('#taskText').focus();
     if(!await persistTask(data,task))return;
     if(!task)old('#add-hw-task').value='';
@@ -281,7 +278,7 @@ document.addEventListener('click',e=>{
   }else if(action)actions[action]();
 });
 document.addEventListener('keydown',e=>{
-  if(!ready||busy||modal.open||e.composedPath()[0].matches('input,textarea,select')||e.altKey||e.ctrlKey)return;
+  if(!ready||busy||modal.open||lessonCalendar.open||e.composedPath()[0].matches('input,textarea,select')||e.altKey||e.ctrlKey)return;
   if(classicMode&&['ArrowLeft','ArrowRight'].includes(e.key))return switchOldTab(e.key==='ArrowRight'?1:-1);
   if(e.key==='ArrowLeft')shift(-1);
   if(e.key==='ArrowRight')shift(1);

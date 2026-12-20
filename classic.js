@@ -62,6 +62,7 @@ function renderClassic(){
   if(page==='week')classicWeek();
   if(page==='plan')classicPlan();
   if(page==='add'){
+    setClassicDate(old('#add-hw-date').value);
     old('#custom-subject-list').innerHTML=[...new Set([...week.flat(),...[...changes.values()].flat()].filter(Boolean))].sort().map(s=>`<button data-choose>${escapeText(s)}</button>`).join('');
   }
   oldIndicator();
@@ -75,10 +76,9 @@ old('#schedule-form').onsubmit=e=>{
   savePlan(new FormData(e.target).getAll('lesson').map(s=>s.trim()));
 };
 old('#date-picker').onchange=e=>{if(e.target.value)selectDay(e.target.value)};
-old('#add-hw-date').oninput=()=>old('#smart-date-helper').textContent='';
 async function legacyAdd(){
   const name=old('#add-hw-subject').value,date=old('#add-hw-date').value,text=old('#add-hw-task').value.trim();
-  if(!name||!date||date<first||date>last||!text)return notify('Заполни предмет, дату и задание');
+  if(!hasLesson(name,date)||!text)return notify('Выбери урок и заполни задание');
   if(!await persistTask({date,name,text}))return;
   old('#add-hw-task').value='';
   oldAdding=false;selectDay(date);notify('Задание добавлено');
@@ -108,9 +108,7 @@ classicRoot.addEventListener('click',e=>{
     const name=b.textContent;
     old('#add-hw-subject').value=name;
     old('#selected-subject-label').textContent=name;
-    const next=nextLesson(name,today);
-    old('#add-hw-date').value=next||selected;
-    old('#smart-date-helper').textContent=next?'Следующий урок: '+format(next):'Выбери дату вручную';
+    setClassicDate();
     closeSubjects();return;
   }
   const handlers={
@@ -129,9 +127,8 @@ classicRoot.addEventListener('change',e=>{
 });
 function restoreEntry(){
   editTask(old('#add-hw-subject').value);
-  $('#due').value=old('#add-hw-date').value||selected;
+  setLessonDate($('#subject'),$('#due'),$('#hint'),old('#add-hw-date').value);
   $('#taskText').value=old('#add-hw-task').value;
-  $('#hint').textContent=old('#smart-date-helper').textContent;
 }
 
 

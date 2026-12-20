@@ -7,11 +7,12 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="style.css">
-<script defer src="appearance.js"></script>
-<script defer src="classic-template.js"></script><script defer src="classic.js"></script>
+<link rel="stylesheet" href="style.css?v=calendar1">
+<script defer src="appearance.js?v=calendar1"></script>
+<script defer src="classic-template.js"></script><script defer src="classic.js?v=calendar1"></script>
 <script defer src="data.js"></script>
-<script defer src="planner.js"></script>
+<script defer src="planner.js?v=calendar1"></script>
+<script defer src="lesson-calendar.js?v=calendar1"></script>
 <script defer src="session.js"></script>
 </head>
 <body class="starting">
@@ -66,6 +67,24 @@
 </div>
 
 <dialog id="modal"></dialog>
+<dialog id="lesson-calendar" aria-labelledby="lesson-name">
+  <div class="flex dialoghead">
+    <div class="flex picker-heading"></div>
+    <button class="icon" type="button" aria-label="Закрыть календарь" id="picker-close"></button>
+  </div>
+  <div class="month flex">
+    <h2 aria-live="polite"></h2>
+    <div class="flex">
+      <button type="button" class="icon" aria-label="Предыдущий месяц" id="picker-prev"></button>
+      <button type="button" class="icon" aria-label="Следующий месяц" id="picker-next"></button>
+    </div>
+  </div>
+  <div class="days"></div>
+  <div class="picker-footer">
+    <span class="picker-status" aria-live="polite"></span>
+    <button type="button" id="picker-nearest"></button>
+  </div>
+</dialog>
 <div id="toast" role="status"></div>
 </body>
 </html>

@@ -352,3 +352,33 @@ body.saving::before{content:"";position:fixed;top:0;left:0;right:0;z-index:10;he
   .animate-shake{animation:shake .24s ease-in-out}
 }
 @keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+
+#due{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;font-weight:650}
+#due span{flex:1}
+#due svg,#hint{color:var(--accent)}
+#due:hover{border-color:var(--accent)}
+#due:disabled{opacity:.65}
+#hint{font-size:13px;margin:-6px 0 16px}
+#lesson-calendar{width:min(398px,95vw);padding:20px;overflow-x:hidden}
+#lesson-calendar::backdrop{background:#07151c52;backdrop-filter:blur(3px)}
+#lesson-calendar .dialoghead{margin:0 0 15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.picker-heading{gap:12px;min-width:0}
+.picker-heading small{display:block;color:var(--muted);font-size:12px;font-weight:650}
+.picker-heading h2{font-size:19px;line-height:1.3;display:block}
+#lesson-calendar .month{margin-bottom:6px;padding-left:4px}
+#lesson-calendar .month .icon{width:38px;height:38px;background:var(--bg)}
+#lesson-calendar .month .flex{gap:6px}
+#lesson-calendar .days{row-gap:6px;touch-action:pan-y}
+#lesson-calendar .date{width:min(43px,100%);height:clamp(35px,10.5vw,43px);font-size:15px}
+#lesson-calendar .date:disabled{box-shadow:none;color:var(--muted);opacity:.43;font-weight:500}
+#lesson-calendar .date:enabled:not(.selected){background:var(--soft);color:var(--accent);font-weight:800}
+#lesson-calendar .date:enabled:hover{background:var(--main);color:var(--white)}
+#lesson-calendar .date:focus:not(:focus-visible){outline:none}
+.picker-footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:17px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.picker-status:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px;background:var(--accent)}
+#picker-nearest{padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--accent)}
+@media(max-width:400px){
+  #lesson-calendar{padding:15px}
+  #lesson-calendar .date{width:92%}
+  .picker-footer{font-size:11px}
+}
